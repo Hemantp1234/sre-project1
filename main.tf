@@ -1,6 +1,14 @@
 terraform  {
   required_version = "~>1.14" //version of terraform inside my mac
 
+  backend "s3" {
+    bucket         = "terraform-state-hemantpatil-123456789" 
+    key            = "sre-project/terraform.tfstate"
+    region         = "ap-south-1"       
+    dynamodb_table = "terraform_state_lock"  
+    encrypt        = true
+  }
+
   required_providers {
     aws = {
         source  = "hashicorp/aws"
